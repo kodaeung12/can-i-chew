@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kodaeung12.github.io/can-i-chew/sitemap.xml
