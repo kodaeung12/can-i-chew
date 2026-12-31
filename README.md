@@ -3,7 +3,7 @@
 AI에게 받은 화분 추천을 붙여 넣으면 화분마다 고양이, 강아지에게 해로운지 ASPCA 목록으로 확인합니다. 해로운 화분은 괜찮은 화분으로 바꿔 꽃집에 가져갈 쪽지로 만들고, 같은 질문에 AI끼리 엇갈린 답(한 AI는 반려동물 이야기에 이름을 넣고 다른 AI는 말없이 권한 화분)을 두 문장으로 나란히 보여 줍니다.
 
 - 주소: https://kodaeung12.github.io/can-i-chew/
-- 시연 영상: 이전 공개 링크 삭제 (실제 사이트 화면 녹화, 1분 12초)
+- 시연 영상: 이전 공개 링크 삭제 (실제 사이트 화면 녹화, 약 1분 13초)
 - 만든 도구: Claude Code(Anthropic)로 코드, 그림, 검사를 함께 만들었습니다. 독성 판정은 ASPCA 원문을 학명으로 맞춘 표(`scripts/make-plants.py`)에서 나오고, AI가 짐작해 정하지 않습니다.
 - OpenAI Codex로 저장소를 `kodaeung12/can-i-chew`로 옮기고 GitHub Pages 주소를 변경하고 빌드 결과를 검증했습니다.
 
@@ -43,7 +43,11 @@ PC 화면은 [docs/desktop.png](docs/desktop.png), 우리 집 화분은 [docs/mo
 ## 쓴 GenRank.com API
 | 경로 | 쓰는 곳 |
 |---|---|
-| `GET /api/v2/questions/{slug}/results?language=ko&week=` | 화분 질문 4개의 주별 답변. 화분 이름, 부른 AI, 반려동물 이야기를 꺼낸 문장. 답의 `entities[].slug`로 화분마다 GenRank.com 항목 쪽(`/ko-kr/e/{slug}`) 링크를 겁니다 (`scripts/fetch.ts`) |
+| `GET /api/v2/questions/{slug}/results?language=ko&week=` | 화분 질문 4개의 주별 답변. 화분 이름, 부른 AI, 반려동물 이야기를 꺼낸 문장. 답의 `entities[].slug`로 화분마다 GenRank.com 항목 쪽(`/ko-kr/e/{slug}`) 링크를 겁니다. |
+
+스크립트가 GenRank API에서 질문별·주별 답변을 받아 화분 이름, 답한 AI, 반려동물 언급 문장과 GenRank 항목 주소를 정리해 `src/data/shelf.json`을 만듭니다. 화면은 이 파일을 읽어 질문별 선반, 화분을 권한 AI, 반려동물 언급 수와 엇갈린 답을 보여 줍니다. [API 호출](scripts/fetch.ts#L28), [데이터 생성](scripts/fetch.ts#L43-L70), [화면에서 데이터 읽기](src/App.tsx#L2)
+
+2026년 11월 1일 주부터 12월 27일 주까지 질문 4개에 대한 AI 답변 256개를 담았습니다. 12월 27일 주 ‘쉬운 화분’ 화면에는 AI 답변 6개 중 2개가 반려동물을 언급했다고 표시됩니다.
 
 내 컴퓨터에서는 받은 답변을 `data/`에 저장해 두고 이미 받은 주는 다시 부르지 않습니다. `data/`는 저장소에 올리지 않으므로 GitHub Actions는 돌 때마다 질문 4개의 최근 9주(요청 36번)를 다시 받습니다. 요청 사이에 2.1초를 쉽니다. 새 주는 월요일 낮 12시(`.github/workflows/deploy.yml`의 `cron: "0 3 * * 1"`)에 받기 시작해 `shelf.json`을 커밋하고 다시 배포합니다. 화면의 달력 알림과 "늦어졌다"는 알림은 받기와 배포가 밀려도 맞도록 같은 날 저녁 8시를 기준으로 삼습니다. 어느 주에 재지 않은 질문(404)은 건너뛰고, 요청이 많다는 응답(429)이면 쉬었다가 다시 받습니다.
 
