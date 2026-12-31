@@ -3,9 +3,9 @@
 AI에게 받은 화분 추천을 붙여 넣으면 화분마다 고양이, 강아지에게 해로운지 ASPCA 목록으로 확인합니다. 해로운 화분은 괜찮은 화분으로 바꿔 꽃집에 가져갈 쪽지로 만들고, 같은 질문에 AI끼리 엇갈린 답(한 AI는 반려동물 이야기에 이름을 넣고 다른 AI는 말없이 권한 화분)을 두 문장으로 나란히 보여 줍니다.
 
 - 주소: https://kodaeung12.github.io/can-i-chew/
-- 시연 영상: 이전 공개 링크 삭제 (실제 사이트 화면 녹화, 약 1분 13초)
+- 시연 영상: https://www.youtube.com/shorts/Q8bOwYHiII8 (대웅 채널, 실제 사이트 화면 녹화, 1분 13초)
 - 만든 도구: Claude Code(Anthropic)로 코드, 그림, 검사를 함께 만들었습니다. 독성 판정은 ASPCA 원문을 학명으로 맞춘 표(`scripts/make-plants.py`)에서 나오고, AI가 짐작해 정하지 않습니다.
-- OpenAI Codex로 저장소를 `kodaeung12/can-i-chew`로 옮기고 GitHub Pages 주소를 변경하고 빌드 결과를 검증했습니다.
+- OpenAI Codex를 사용해 저장소를 `kodaeung12/can-i-chew`로 옮기고 GitHub Pages 주소와 빌드 결과를 확인했습니다. 시연 화면 녹화와 편집, 배경음악 제작에도 Codex를 사용했습니다.
 
 | 휴대폰 첫 화면 | 고양이가 다 맡은 뒤 | 꽃집 쪽지 | 다시 왔을 때 |
 |---|---|---|---|
